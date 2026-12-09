@@ -180,14 +180,16 @@ malwares:"Détecter des logiciels malveillants grâce à des modèles de classif
 covid:"Permettre la prise de rendez-vous de vaccination Covid-19 via une application web."};
 const RES={/* exemple : moto:"Après une inclinaison initiale, la moto revient à l’équilibre en moins d’une seconde." */};
 /* Légendes des photos, dans l'ordre : <id>.jpg, <id>-2.jpg, <id>-3.jpg, <id>-4.jpg */
-const CAP={pickplace:["Cobot Universal Robots UR3 équipé d’une pince Robotiq"],moto:["La moto auto-équilibrée et sa roue d’inertie","Boucle fermée : l’angle θ et sa dérivée reviennent à 0","Modèle Simscape : retour à l’équilibre après une perturbation"],traceur:["Le robot traceur autonome"],dechets:["Le système monté sur une poubelle","Application mobile : écran de connexion","Interface administrateur et création de compte","E-mail de création du compte","Carte de localisation du secteur"],staubli:["Le robot Stäubli TX60L pendant le cycle","Trajectoire de transfert : approche, prise, dépose","Schéma bloc de la cellule robotisée"],ralenti:["Régulation du régime de ralenti"]};
+const CAP={pickplace:["Cobot Universal Robots UR3 équipé d’une pince Robotiq"],moto:["La moto auto-équilibrée et sa roue d’inertie","Boucle fermée : l’angle θ et sa dérivée reviennent à 0","Modèle Simscape : retour à l’équilibre après une perturbation"],traceur:["Le robot traceur autonome"],dechets:["Le système monté sur une poubelle","Application mobile : écran de connexion","Interface administrateur et création de compte","E-mail de création du compte","Carte de localisation du secteur"],staubli:["Le robot Stäubli TX60L pendant le cycle"],ralenti:["Régulation du régime de ralenti"]};
 /* Vidéos (en bas de la fiche). Seuls les projets listés ici ont une vidéo. [fichier dans assets/video/, légende] */
 const VID={dechets:[["dechets.mp4","Démonstration de l’application Trash Tracker"]],traceur:[["robot_traceur.mp4","Le robot traceur en fonctionnement"]],pickplace:[["fanuc.mp4","Programmation du FANUC avec le pupitre TEACH"],["fanuc2.mp4","Cycle pick and place du FANUC ER-4iA"]]};
 /* Photo de couverture quand le fichier n'est pas <id>.jpg */
 const IMG={pickplace:"ur3.jpeg"};
 const UX="https://souadelkhataby.github.io/assets/img/";
 /* Photos provisoires des projets faits en commun avec Souad (utilisées seulement si ta propre photo assets/img/<id>.jpg n'existe pas). Remplace-les par tes photos. */
-const EXT={malwares:["assets/img/malwares.svg"],moto:["proj-moto-photo.jpg"],staubli:["proj-staubli-photo.jpg","proj-staubli-trajectoire.jpg","proj-staubli-cellule.jpg"],ralenti:["proj-ralenti-illu.svg"]};
+const EXT={malwares:["assets/img/malwares.svg"],moto:["proj-moto-photo.jpg"],staubli:["proj-staubli-photo.jpg"],ralenti:["proj-ralenti-illu.svg"]};
+/* Nombre maximum de photos affichées dans la fiche d'un projet (6 par défaut) */
+const MX={staubli:1};
 function fx(im,id,k,card){const u=EXT[id]&&EXT[id][k],loc=u&&u.startsWith("assets/");if(u&&!im.dataset.f&&(card||!loc)){im.dataset.f=1;im.src=loc?u:UX+u}else{if(im.classList.contains("fg"))im.previousElementSibling.remove();(im.closest("figure")||im).remove()}}
 function fb(im,id){fx(im,id,0,1)}
 const $=id=>document.getElementById(id),td='<span class="todo">',esc=s=>s.replace(/\[[^\]]*à compléter[^\]]*\]/g,m=>td+m+'</span>');
@@ -204,7 +206,7 @@ function show(c){document.querySelectorAll("#fl button").forEach(b=>b.classList.
 $("gr").innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>c==="Tous"||p[1]===c).map(([p,i])=>`<button class="pc" onclick="op(${i})"><div class="th"><img class="bg" alt=""><img class="fg" src="assets/img/${IMG[p[0]]||p[0]+'.jpg'}" alt="" onload="this.previousElementSibling.src=this.src" onerror="fb(this,'${p[0]}')"></div><div class="pb"><span class="tg">${p[1]}</span><h3>${p[2]}</h3><small>${p[3]}</small><p>${p[4]}</p></div></button>`).join("")}
 ["Tous",...new Set(P.map(p=>p[1]))].forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>show(c);$("fl").append(b)});show("Tous");
 function op(i){const p=P[i],id=p[0],cp=CAP[id]||[],sec=(t,b)=>b?`<h5>${t}</h5><p>${b}</p>`:"";
-const figs=["","-2","-3","-4","-5","-6"].map((x,k)=>`<figure><img src="assets/img/${x===""&&IMG[id]?IMG[id]:id+x+".jpg"}" alt="" onerror="fx(this,'${id}',${k})">${cp[k]?`<figcaption>${cp[k]}</figcaption>`:""}</figure>`).join("");
+const figs=["","-2","-3","-4","-5","-6"].slice(0,MX[id]||6).map((x,k)=>`<figure><img src="assets/img/${x===""&&IMG[id]?IMG[id]:id+x+".jpg"}" alt="" onerror="fx(this,'${id}',${k})">${cp[k]?`<figcaption>${cp[k]}</figcaption>`:""}</figure>`).join("");
 const vids=(VID[id]||[]).map(v=>`<figure><video controls preload="metadata" playsinline src="assets/video/${v[0]}" onerror="this.closest('figure').remove()"></video><figcaption>${v[1]}</figcaption></figure>`).join("");
 $("dc").innerHTML=`<span class="tg">${p[1]}</span><h3>${p[2]}</h3><p>${p[4]}</p>${sec("Objectif",OBJ[id])}<h5>Ce que j’ai réalisé</h5><ul>${p[6].map(r=>`<li>${esc(r)}</li>`).join("")}</ul>${sec("Résultat",RES[id])}<h5>Outils</h5><div class="ch">${p[5].map(k=>`<span>${k}</span>`).join("")}</div><div id="pres"></div>${figs}${vids}`;
 fetch(`assets/pdf/${id}.pdf`,{method:"HEAD"}).then(r=>{if(r.ok)$("pres").innerHTML=`<h5>Présentation du projet</h5><a class="btn" style="margin:.2rem 0 1rem;padding:.7rem 1.4rem;font-size:1rem" href="assets/pdf/${id}.pdf" target="_blank" rel="noopener">Ouvrir la présentation (PDF)</a><iframe src="assets/pdf/${id}.pdf" title="Présentation" style="width:100%;height:60vh;border:1px solid var(--line);border-radius:14px"></iframe>`}).catch(()=>{});
