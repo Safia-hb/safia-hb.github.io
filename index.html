@@ -75,6 +75,7 @@ dialog{border:0;border-radius:28px;max-width:760px;width:92vw;max-height:90vh;pa
 dialog::backdrop{background:rgba(12,8,30,.6)}
 dialog h3{font-size:1.8rem;margin:.8rem 0}dialog h5{font:800 1.1rem Syne;margin:1.4rem 0 .4rem;color:var(--ac)}dialog p,dialog li{color:var(--mu);font-size:.97rem}dialog ul{padding-left:1.2rem}
 dialog video,dialog img{width:100%;border-radius:14px;margin-top:1rem}.x{float:right;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1.2rem}
+dialog figure{margin:1rem 0 0}dialog figcaption{font-size:.85rem;color:var(--mu);margin-top:.4rem;text-align:center}dialog iframe{display:block}
 .todo{color:#92400e;background:#fef3c7;border-radius:5px;padding:0 .3rem}
 footer{text-align:center;color:var(--mu);padding:3rem 1rem;font-size:.92rem}
 @media(max-width:860px){.hero,.ab{grid-template-columns:1fr}.photo{order:-1;max-width:240px}.pill{display:none}.tl::before{left:14px}.it{grid-template-columns:1fr;padding-left:2.6rem}.it::before{left:4px}.it .l{text-align:left;padding:0}.it .r{padding:.4rem 0 0}}
@@ -165,7 +166,23 @@ const P=[
 ["malwares",W,"Détection de malwares par Machine Learning","Janvier 2024","Classification de logiciels malveillants par apprentissage automatique.",["Python","Machine Learning","Classification"],["Prétraitement, entraînement, évaluation et optimisation de modèles de classification"]],
 ["covid",W,"Application web de rendez-vous Covid-19","Nov. 2021 – juin 2022","Application web de prise de rendez-vous pour la vaccination.",["Web","UML"],["Conception et modélisation UML","Gestion des utilisateurs et des rendez-vous"]]
 ];
-function fb(im){im.remove()}
+/* Objectif et résultat affichés dans la fiche d'un projet (clé = identifiant du projet). Ajoute un texte pour qu'il apparaisse. */
+const OBJ={
+ralenti:"Maintenir un régime de ralenti stable (point de fonctionnement 750 tr/min) malgré les perturbations, en agissant sur la section d’air et sur l’avance à l’allumage.",
+moto:"Maintenir une moto en équilibre sans pilote, un système naturellement instable assimilable à un pendule inversé, grâce à une roue d’inertie.",
+staubli:"Programmer un robot 6 axes Stäubli TX60L pour transférer automatiquement des objets d’une zone à une autre.",
+traceur:"Concevoir un robot mobile autonome capable d’écrire des caractères.",
+dechets:"Surveiller à distance le taux de remplissage et le taux de gaz d’une poubelle, et envoyer des alertes.",
+malwares:"Détecter des logiciels malveillants grâce à des modèles de classification de Machine Learning.",
+covid:"Permettre la prise de rendez-vous de vaccination Covid-19 via une application web."};
+const RES={/* exemple : moto:"Après une inclinaison initiale, la moto revient à l’équilibre en moins d’une seconde." */};
+/* Légendes des photos, dans l'ordre : <id>.jpg, <id>-2.jpg, <id>-3.jpg, <id>-4.jpg */
+const CAP={moto:["La moto auto-équilibrée et sa roue d’inertie"],staubli:["Le robot Stäubli TX60L pendant le cycle","Trajectoire de transfert : approche, prise, dépose","Schéma bloc de la cellule robotisée"],ralenti:["Régulation du régime de ralenti"]};
+const UX="https://souadelkhataby.github.io/assets/img/";
+/* Photos provisoires des projets faits en commun avec Souad (utilisées seulement si ta propre photo assets/img/<id>.jpg n'existe pas). Remplace-les par tes photos. */
+const EXT={moto:["proj-moto-photo.jpg"],staubli:["proj-staubli-photo.jpg","proj-staubli-trajectoire.jpg","proj-staubli-cellule.jpg"],ralenti:["proj-ralenti-illu.svg"]};
+function fx(im,id,k){const u=EXT[id]&&EXT[id][k];if(u&&!im.dataset.f){im.dataset.f=1;im.src=UX+u}else(im.closest("figure")||im).remove()}
+function fb(im,id){fx(im,id,0)}
 const $=id=>document.getElementById(id),td='<span class="todo">',esc=s=>s.replace(/\[[^\]]*à compléter[^\]]*\]/g,m=>td+m+'</span>');
 $("nb").textContent=P.length;
 /* Parcours : onglets */
@@ -179,7 +196,11 @@ Object.keys(TL).forEach(k=>{const b=document.createElement("button");b.textConte
 function show(c){document.querySelectorAll("#fl button").forEach(b=>b.classList.toggle("on",b.textContent===c));
 $("gr").innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>c==="Tous"||p[1]===c).map(([p,i])=>`<button class="pc" onclick="op(${i})"><div class="th"><img src="assets/img/${p[0]}.jpg" alt="" onerror="fb(this,'${p[0]}')"></div><div class="pb"><span class="tg">${p[1]}</span><h3>${p[2]}</h3><small>${p[3]}</small><p>${p[4]}</p></div></button>`).join("")}
 ["Tous",...new Set(P.map(p=>p[1]))].forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>show(c);$("fl").append(b)});show("Tous");
-function op(i){const p=P[i];$("dc").innerHTML=`<span class="tg">${p[1]}</span><h3>${p[2]}</h3><p>${p[4]}</p><h5>Ce que j’ai réalisé</h5><ul>${p[6].map(r=>`<li>${esc(r)}</li>`).join("")}</ul><h5>Outils</h5><div class="ch">${p[5].map(k=>`<span>${k}</span>`).join("")}</div><video controls preload="none" src="assets/video/${p[0]}.mp4" onerror="this.remove()"></video><img src="assets/img/${p[0]}.jpg" alt="" onerror="this.remove()"><img src="assets/img/${p[0]}-2.jpg" alt="" onerror="this.remove()">`;$("dg").showModal()}
+function op(i){const p=P[i],id=p[0],cp=CAP[id]||[],sec=(t,b)=>b?`<h5>${t}</h5><p>${b}</p>`:"";
+const figs=["","-2","-3","-4"].map((x,k)=>`<figure><img src="assets/img/${id}${x}.jpg" alt="" onerror="fx(this,'${id}',${k})">${cp[k]?`<figcaption>${cp[k]}</figcaption>`:""}</figure>`).join("");
+$("dc").innerHTML=`<span class="tg">${p[1]}</span><h3>${p[2]}</h3><p>${p[4]}</p>${sec("Objectif",OBJ[id])}<h5>Ce que j’ai réalisé</h5><ul>${p[6].map(r=>`<li>${esc(r)}</li>`).join("")}</ul>${sec("Résultat",RES[id])}<h5>Outils</h5><div class="ch">${p[5].map(k=>`<span>${k}</span>`).join("")}</div><div id="pres"></div><video controls preload="none" src="assets/video/${id}.mp4" onerror="this.remove()"></video>${figs}`;
+fetch(`assets/pdf/${id}.pdf`,{method:"HEAD"}).then(r=>{if(r.ok)$("pres").innerHTML=`<h5>Présentation du projet</h5><a class="btn" style="margin:.2rem 0 1rem;padding:.7rem 1.4rem;font-size:1rem" href="assets/pdf/${id}.pdf" target="_blank" rel="noopener">Ouvrir la présentation (PDF)</a><iframe src="assets/pdf/${id}.pdf" title="Présentation" style="width:100%;height:60vh;border:1px solid var(--line);border-radius:14px"></iframe>`}).catch(()=>{});
+$("dg").showModal()}
 $("dg").addEventListener("click",e=>{if(e.target===$("dg"))$("dg").close()});
 /* Thème et menu */
 $("th").onclick=()=>{const d=document.documentElement,n=d.dataset.theme==="dark"?"":"dark";d.dataset.theme=n;$("th").textContent=n?"☀":"☾"};
