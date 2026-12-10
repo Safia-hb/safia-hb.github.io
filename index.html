@@ -188,7 +188,7 @@ const IMG={pickplace:["ur3.jpeg"],dechets:["dechets.jpg"]};
 const SMALL={dechets:"260px"}; /* largeur maximale de la photo dans la fiche */
 const VID={pickplace:[["fanuc.mp4"],["fanuc2.mp4"]]};
 const cov=id=>IMG[id]?IMG[id][0]:id+".jpg";
-const vid=(v,id)=>`<video controls playsinline muted preload="metadata" poster="assets/img/${cov(id)}">${v.map((n,i)=>`<source src="assets/video/${encodeURI(n)}" type="video/mp4"${i===v.length-1?' onerror="this.parentNode.remove()"':''}>`).join("")}</video>`;
+const vid=(v,id)=>`<video controls playsinline muted preload="metadata" poster="assets/img/${v[0].replace(/\.mp4$/i,"")}.jpg">${v.map((n,i)=>`<source src="assets/video/${encodeURI(n)}" type="video/mp4"${i===v.length-1?' onerror="this.parentNode.remove()"':''}>`).join("")}</video>`;
 function fx(im,id,k,card){const u=EXT[id]&&EXT[id][k],loc=u&&u.startsWith("assets/");if(u&&!im.dataset.f&&(card||!loc)){im.dataset.f=1;im.src=loc?u:UX+u}else(im.closest("figure")||im).remove()}
 function fb(im,id){fx(im,id,0,1)}
 const $=id=>document.getElementById(id),td='<span class="todo">',esc=s=>s.replace(/\[[^\]]*à compléter[^\]]*\]/g,m=>td+m+'</span>');
