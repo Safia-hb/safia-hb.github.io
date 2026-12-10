@@ -159,6 +159,7 @@ footer{text-align:center;color:var(--mu);padding:3rem 1rem;font-size:.92rem}
 const C="Commande & régulation",R="Robotique",E="Embarqué & IoT",W="IA, cybersécurité & web";
 const P=[
 ["ralenti",C,"Régulation du régime de ralenti d’un moteur","Projet M2 · en cours","Modélisation d’un moteur thermique et correcteurs pour stabiliser le ralenti.",["MATLAB","Simulink","PID","Placement de pôles"],["Modèle physique : papillon, collecteur d’admission, couple, régime","Correcteurs PID par placement de pôles"]],
+["pickplace",R,"Pick and place sur robots industriels FANUC, ABB, UR3 et UR5","IUT de Bourges · sept. – nov. 2026","Prise et dépose de pièces avec plusieurs robots industriels commandés par automate Siemens.",["FANUC","ABB","UR3","UR5","Siemens","Pick & place"],["Relevé des points et programmation des robots FANUC, ABB, UR3 et UR5","Prise et dépose de pièces, robots commandés avec Siemens"]],
 ["moto",C,"Moto auto-équilibrée","Projet","Moto stabilisée par une roue d’inertie, modélisée sous Simscape et pilotée par Arduino.",["Pendule inversé","Simulink","Simscape Multibody","Arduino Nano 33 BLE"],["Modélisation en pendule inversé, correcteur PD à retour d’état","Implémentation sur Arduino avec IMU et encodeur, essais en mode externe Simulink"]],
 ["staubli",R,"Programmation d’un bras robotique Stäubli TX60L","Mars 2026","Automatisation du transfert d’objets sur un robot 6 axes.",["Stäubli","VAL 3","Pupitre TEACH","Pick & place"],["Programmation en VAL 3 du transfert d’objets","Optimisation des trajectoires et configuration des points via le pupitre TEACH"]],
 ["traceur",R,"Robot traceur autonome","Janvier 2026","Robot mobile autonome qui écrit des caractères.",["Arduino","STM32","L298N","Servomoteur"],["Robot mobile écrivant des caractères (Arduino, STM32, shield L298N, servomoteur FT90M)","Algorithme convertissant du texte en trajectoires mécaniques"]],
@@ -169,6 +170,7 @@ const P=[
 /* Objectif et résultat affichés dans la fiche d'un projet (clé = identifiant du projet). Ajoute un texte pour qu'il apparaisse. */
 const OBJ={
 ralenti:"Maintenir un régime de ralenti stable (point de fonctionnement 750 tr/min) malgré les perturbations, en agissant sur la section d’air et sur l’avance à l’allumage.",
+pickplace:"Programmer plusieurs robots industriels pour prendre et déposer des pièces automatiquement (pick and place).",
 moto:"Maintenir une moto en équilibre sans pilote, un système naturellement instable assimilable à un pendule inversé, grâce à une roue d’inertie.",
 staubli:"Programmer un robot 6 axes Stäubli TX60L pour transférer automatiquement des objets d’une zone à une autre.",
 traceur:"Concevoir un robot mobile autonome capable d’écrire des caractères.",
@@ -177,10 +179,15 @@ malwares:"Détecter des logiciels malveillants grâce à des modèles de classif
 covid:"Permettre la prise de rendez-vous de vaccination Covid-19 via une application web."};
 const RES={/* exemple : moto:"Après une inclinaison initiale, la moto revient à l’équilibre en moins d’une seconde." */};
 /* Légendes des photos, dans l'ordre : <id>.jpg, <id>-2.jpg, <id>-3.jpg, <id>-4.jpg */
-const CAP={moto:["La moto auto-équilibrée et sa roue d’inertie","Boucle fermée : l’angle θ et sa dérivée reviennent à 0","Modèle Simscape : retour à l’équilibre après une perturbation"],traceur:["Le robot traceur autonome"],dechets:["Le système monté sur une poubelle","Application mobile : écran de connexion","Interface administrateur et création de compte","E-mail de création du compte","Carte de localisation du secteur"],staubli:["Le robot Stäubli TX60L pendant le cycle","Trajectoire de transfert : approche, prise, dépose","Schéma bloc de la cellule robotisée"],ralenti:["Régulation du régime de ralenti"]};
+const CAP={pickplace:["Le robot UR3 du projet"],moto:["La moto auto-équilibrée et sa roue d’inertie","Boucle fermée : l’angle θ et sa dérivée reviennent à 0","Modèle Simscape : retour à l’équilibre après une perturbation"],traceur:["Le robot traceur autonome"],dechets:["Le système monté sur une poubelle","Application mobile : écran de connexion","Interface administrateur et création de compte","E-mail de création du compte","Carte de localisation du secteur"],staubli:["Le robot Stäubli TX60L pendant le cycle","Trajectoire de transfert : approche, prise, dépose","Schéma bloc de la cellule robotisée"],ralenti:["Régulation du régime de ralenti"]};
 const UX="https://souadelkhataby.github.io/assets/img/";
 /* Photos provisoires des projets faits en commun avec Souad (utilisées seulement si ta propre photo assets/img/<id>.jpg n'existe pas). Remplace-les par tes photos. */
 const EXT={malwares:["assets/img/malwares.svg"],moto:["proj-moto-photo.jpg"],staubli:["proj-staubli-photo.jpg","proj-staubli-trajectoire.jpg","proj-staubli-cellule.jpg"],ralenti:["proj-ralenti-illu.svg"]};
+/* Fichiers personnalisés : IMG = photos (dans assets/img), VID = vidéos (dans assets/video ; plusieurs noms possibles = le premier qui existe est lu) */
+const IMG={pickplace:["ur3.jpeg"]};
+const VID={pickplace:[["fanuc.mp4"],["fanuc2.mp4"]],traceur:[["traceur.mp4","traceur .mp4"]]};
+const cov=id=>IMG[id]?IMG[id][0]:id+".jpg";
+const vid=(v,id)=>`<video controls playsinline muted preload="metadata" poster="assets/img/${cov(id)}">${v.map((n,i)=>`<source src="assets/video/${encodeURI(n)}" type="video/mp4"${i===v.length-1?' onerror="this.parentNode.remove()"':''}>`).join("")}</video>`;
 function fx(im,id,k,card){const u=EXT[id]&&EXT[id][k],loc=u&&u.startsWith("assets/");if(u&&!im.dataset.f&&(card||!loc)){im.dataset.f=1;im.src=loc?u:UX+u}else(im.closest("figure")||im).remove()}
 function fb(im,id){fx(im,id,0,1)}
 const $=id=>document.getElementById(id),td='<span class="todo">',esc=s=>s.replace(/\[[^\]]*à compléter[^\]]*\]/g,m=>td+m+'</span>');
@@ -194,11 +201,11 @@ $("tl").innerHTML=TL[k].map(i=>`<div class="it"><div class="l"><h4>${esc(i[0])}<
 Object.keys(TL).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.onclick=()=>tab(k);$("tabs").append(b)});tab("Formation");
 /* Projets */
 function show(c){document.querySelectorAll("#fl button").forEach(b=>b.classList.toggle("on",b.textContent===c));
-$("gr").innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>c==="Tous"||p[1]===c).map(([p,i])=>`<button class="pc" onclick="op(${i})"><div class="th"><img src="assets/img/${p[0]}.jpg" alt="" onerror="fb(this,'${p[0]}')"></div><div class="pb"><span class="tg">${p[1]}</span><h3>${p[2]}</h3><small>${p[3]}</small><p>${p[4]}</p></div></button>`).join("")}
+$("gr").innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>c==="Tous"||p[1]===c).map(([p,i])=>`<button class="pc" onclick="op(${i})"><div class="th"><img src="assets/img/${cov(p[0])}" alt="" onerror="fb(this,'${p[0]}')"></div><div class="pb"><span class="tg">${p[1]}</span><h3>${p[2]}</h3><small>${p[3]}</small><p>${p[4]}</p></div></button>`).join("")}
 ["Tous",...new Set(P.map(p=>p[1]))].forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>show(c);$("fl").append(b)});show("Tous");
 function op(i){const p=P[i],id=p[0],cp=CAP[id]||[],sec=(t,b)=>b?`<h5>${t}</h5><p>${b}</p>`:"";
-const figs=["","-2","-3","-4","-5","-6"].map((x,k)=>`<figure><img src="assets/img/${id}${x}.jpg" alt="" onerror="fx(this,'${id}',${k})">${cp[k]?`<figcaption>${cp[k]}</figcaption>`:""}</figure>`).join("");
-$("dc").innerHTML=`<span class="tg">${p[1]}</span><h3>${p[2]}</h3><p>${p[4]}</p>${sec("Objectif",OBJ[id])}<h5>Ce que j’ai réalisé</h5><ul>${p[6].map(r=>`<li>${esc(r)}</li>`).join("")}</ul>${sec("Résultat",RES[id])}<h5>Outils</h5><div class="ch">${p[5].map(k=>`<span>${k}</span>`).join("")}</div><div id="pres"></div><video controls preload="none" src="assets/video/${id}.mp4" onerror="this.remove()"></video>${figs}`;
+const fl=IMG[id]||["","-2","-3","-4","-5","-6"].map(x=>id+x+".jpg"),figs=fl.map((f,k)=>`<figure><img src="assets/img/${f}" alt="" onerror="fx(this,'${id}',${k})">${cp[k]?`<figcaption>${cp[k]}</figcaption>`:""}</figure>`).join("");
+$("dc").innerHTML=`<span class="tg">${p[1]}</span><h3>${p[2]}</h3><p>${p[4]}</p>${sec("Objectif",OBJ[id])}<h5>Ce que j’ai réalisé</h5><ul>${p[6].map(r=>`<li>${esc(r)}</li>`).join("")}</ul>${sec("Résultat",RES[id])}<h5>Outils</h5><div class="ch">${p[5].map(k=>`<span>${k}</span>`).join("")}</div><div id="pres"></div>${(VID[id]||[[id+".mp4"]]).map(v=>vid(v,id)).join("")}${figs}`;
 fetch(`assets/pdf/${id}.pdf`,{method:"HEAD"}).then(r=>{if(r.ok)$("pres").innerHTML=`<h5>Présentation du projet</h5><a class="btn" style="margin:.2rem 0 1rem;padding:.7rem 1.4rem;font-size:1rem" href="assets/pdf/${id}.pdf" target="_blank" rel="noopener">Ouvrir la présentation (PDF)</a><iframe src="assets/pdf/${id}.pdf" title="Présentation" style="width:100%;height:60vh;border:1px solid var(--line);border-radius:14px"></iframe>`}).catch(()=>{});
 $("dg").showModal()}
 $("dg").addEventListener("click",e=>{if(e.target===$("dg"))$("dg").close()});
