@@ -179,13 +179,14 @@ malwares:"Détecter des logiciels malveillants grâce à des modèles de classif
 covid:"Permettre la prise de rendez-vous de vaccination Covid-19 via une application web."};
 const RES={/* exemple : moto:"Après une inclinaison initiale, la moto revient à l’équilibre en moins d’une seconde." */};
 /* Légendes des photos, dans l'ordre : <id>.jpg, <id>-2.jpg, <id>-3.jpg, <id>-4.jpg */
-const CAP={pickplace:["Le robot UR3 du projet"],moto:["La moto auto-équilibrée et sa roue d’inertie","Boucle fermée : l’angle θ et sa dérivée reviennent à 0","Modèle Simscape : retour à l’équilibre après une perturbation"],traceur:["Le robot traceur autonome"],dechets:["Le système monté sur une poubelle","Application mobile : écran de connexion","Interface administrateur et création de compte","E-mail de création du compte","Carte de localisation du secteur"],staubli:["Le robot Stäubli TX60L pendant le cycle","Trajectoire de transfert : approche, prise, dépose","Schéma bloc de la cellule robotisée"],ralenti:["Régulation du régime de ralenti"]};
+const CAP={pickplace:["Le robot UR3 du projet"],moto:["La moto auto-équilibrée et sa roue d’inertie","Boucle fermée : l’angle θ et sa dérivée reviennent à 0","Modèle Simscape : retour à l’équilibre après une perturbation"],traceur:["Le robot traceur autonome"],dechets:["Le système monté sur une poubelle"],staubli:["Le robot Stäubli TX60L pendant le cycle"],ralenti:["Régulation du régime de ralenti"]};
 const UX="https://souadelkhataby.github.io/assets/img/";
 /* Photos provisoires des projets faits en commun avec Souad (utilisées seulement si ta propre photo assets/img/<id>.jpg n'existe pas). Remplace-les par tes photos. */
-const EXT={malwares:["assets/img/malwares.svg"],moto:["proj-moto-photo.jpg"],staubli:["proj-staubli-photo.jpg","proj-staubli-trajectoire.jpg","proj-staubli-cellule.jpg"],ralenti:["proj-ralenti-illu.svg"]};
+const EXT={malwares:["assets/img/malwares.svg"],moto:["proj-moto-photo.jpg"],staubli:["proj-staubli-photo.jpg"],ralenti:["proj-ralenti-illu.svg"]};
 /* Fichiers personnalisés : IMG = photos (dans assets/img), VID = vidéos (dans assets/video ; plusieurs noms possibles = le premier qui existe est lu) */
-const IMG={pickplace:["ur3.jpeg"]};
-const VID={pickplace:[["fanuc.mp4"],["fanuc2.mp4"]],traceur:[["traceur.mp4","traceur .mp4"]]};
+const IMG={pickplace:["ur3.jpeg"],dechets:["dechets.jpg"]};
+const SMALL={dechets:"260px"}; /* largeur maximale de la photo dans la fiche */
+const VID={pickplace:[["fanuc.mp4"],["fanuc2.mp4"]]};
 const cov=id=>IMG[id]?IMG[id][0]:id+".jpg";
 const vid=(v,id)=>`<video controls playsinline muted preload="metadata" poster="assets/img/${cov(id)}">${v.map((n,i)=>`<source src="assets/video/${encodeURI(n)}" type="video/mp4"${i===v.length-1?' onerror="this.parentNode.remove()"':''}>`).join("")}</video>`;
 function fx(im,id,k,card){const u=EXT[id]&&EXT[id][k],loc=u&&u.startsWith("assets/");if(u&&!im.dataset.f&&(card||!loc)){im.dataset.f=1;im.src=loc?u:UX+u}else(im.closest("figure")||im).remove()}
@@ -204,7 +205,7 @@ function show(c){document.querySelectorAll("#fl button").forEach(b=>b.classList.
 $("gr").innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>c==="Tous"||p[1]===c).map(([p,i])=>`<button class="pc" onclick="op(${i})"><div class="th"><img src="assets/img/${cov(p[0])}" alt="" onerror="fb(this,'${p[0]}')"></div><div class="pb"><span class="tg">${p[1]}</span><h3>${p[2]}</h3><small>${p[3]}</small><p>${p[4]}</p></div></button>`).join("")}
 ["Tous",...new Set(P.map(p=>p[1]))].forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>show(c);$("fl").append(b)});show("Tous");
 function op(i){const p=P[i],id=p[0],cp=CAP[id]||[],sec=(t,b)=>b?`<h5>${t}</h5><p>${b}</p>`:"";
-const fl=IMG[id]||["","-2","-3","-4","-5","-6"].map(x=>id+x+".jpg"),figs=fl.map((f,k)=>`<figure><img src="assets/img/${f}" alt="" onerror="fx(this,'${id}',${k})">${cp[k]?`<figcaption>${cp[k]}</figcaption>`:""}</figure>`).join("");
+const fl=IMG[id]||["","-2","-3","-4","-5","-6"].map(x=>id+x+".jpg"),figs=fl.map((f,k)=>`<figure${SMALL[id]?` style="max-width:${SMALL[id]};margin-inline:auto"`:""}><img src="assets/img/${f}" alt="" onerror="fx(this,'${id}',${k})">${cp[k]?`<figcaption>${cp[k]}</figcaption>`:""}</figure>`).join("");
 $("dc").innerHTML=`<span class="tg">${p[1]}</span><h3>${p[2]}</h3><p>${p[4]}</p>${sec("Objectif",OBJ[id])}<h5>Ce que j’ai réalisé</h5><ul>${p[6].map(r=>`<li>${esc(r)}</li>`).join("")}</ul>${sec("Résultat",RES[id])}<h5>Outils</h5><div class="ch">${p[5].map(k=>`<span>${k}</span>`).join("")}</div><div id="pres"></div>${(VID[id]||[[id+".mp4"]]).map(v=>vid(v,id)).join("")}${figs}`;
 fetch(`assets/pdf/${id}.pdf`,{method:"HEAD"}).then(r=>{if(r.ok)$("pres").innerHTML=`<h5>Présentation du projet</h5><a class="btn" style="margin:.2rem 0 1rem;padding:.7rem 1.4rem;font-size:1rem" href="assets/pdf/${id}.pdf" target="_blank" rel="noopener">Ouvrir la présentation (PDF)</a><iframe src="assets/pdf/${id}.pdf" title="Présentation" style="width:100%;height:60vh;border:1px solid var(--line);border-radius:14px"></iframe>`}).catch(()=>{});
 $("dg").showModal()}
