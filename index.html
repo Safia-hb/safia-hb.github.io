@@ -40,7 +40,7 @@ section{padding:6.5rem 5vw 3rem;max-width:1240px;margin:auto}
 .hero p.l{color:var(--mu);max-width:34rem}
 .btn{display:inline-block;margin-top:2rem;padding:1.05rem 2.3rem;border-radius:14px;background:var(--ac);color:#fff;font:700 1.1rem Montserrat;box-shadow:0 10px 35px var(--glow);border:0;cursor:pointer}
 .photo{aspect-ratio:1;border-radius:32px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font:800 5rem Syne;color:var(--ac);overflow:hidden;max-width:380px;width:100%;justify-self:center;box-shadow:0 20px 60px var(--glow)}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.photo img{width:100%;height:100%;object-fit:cover}
 .ab{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;align-items:center}
 .st{display:grid;gap:1.2rem}
 .st div{display:flex;align-items:center;gap:1.5rem;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.2rem 1.8rem;box-shadow:0 10px 30px var(--glow)}
@@ -60,9 +60,8 @@ section{padding:6.5rem 5vw 3rem;max-width:1240px;margin:auto}
 .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.8rem}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:block;width:100%;box-shadow:0 10px 30px var(--glow);transition:transform .2s}
 .pc:hover{transform:translateY(-4px)}
-.th{aspect-ratio:16/10;position:relative;background:radial-gradient(circle at 70% 30%,#4a2fa8,#1a1038 70%);display:grid;place-items:center;color:#c8b9ff;font:800 2.2rem Syne;overflow:hidden}
-.th .bg{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(20px) brightness(.7)}
-.th .fg{position:relative;width:100%;height:100%;object-fit:contain}
+.th{aspect-ratio:2/1;background:radial-gradient(circle at 70% 30%,#4a2fa8,#1a1038 70%);display:grid;place-items:center;color:#c8b9ff;font:800 2.2rem Syne;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover}
 .pb{padding:1.4rem 1.5rem 1.6rem}.tg{display:inline-block;background:var(--soft);color:var(--ac);border-radius:99px;padding:.25rem .9rem;font:600 .85rem Montserrat;letter-spacing:.02em}
 .pb h3{font-size:1.4rem;margin:.8rem 0 .3rem}.pb small{color:var(--mu)}.pb p{color:var(--mu);font-size:.95rem;margin-top:.6rem;line-height:1.6}
 .sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.6rem;max-width:1100px;margin:auto}
@@ -75,7 +74,7 @@ section{padding:6.5rem 5vw 3rem;max-width:1240px;margin:auto}
 dialog{border:0;border-radius:28px;max-width:760px;width:92vw;max-height:90vh;padding:2rem;background:var(--card);color:var(--tx);box-shadow:0 30px 90px rgba(20,10,60,.4)}
 dialog::backdrop{background:rgba(12,8,30,.6)}
 dialog h3{font-size:1.8rem;margin:.8rem 0}dialog h5{font:800 1.1rem Syne;margin:1.4rem 0 .4rem;color:var(--ac)}dialog p,dialog li{color:var(--mu);font-size:.97rem}dialog ul{padding-left:1.2rem}
-dialog video,dialog img{width:100%;border-radius:14px;margin-top:1rem}dialog img,dialog video{max-height:75vh;object-fit:contain;background:var(--soft)}.x{float:right;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1.2rem}
+dialog video,dialog img{width:100%;border-radius:14px;margin-top:1rem}.x{float:right;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1.2rem}
 dialog figure{margin:1rem 0 0}dialog figcaption{font-size:.85rem;color:var(--mu);margin-top:.4rem;text-align:center}dialog iframe{display:block}
 .todo{color:#92400e;background:#fef3c7;border-radius:5px;padding:0 .3rem}
 footer{text-align:center;color:var(--mu);padding:3rem 1rem;font-size:.92rem}
@@ -103,14 +102,14 @@ footer{text-align:center;color:var(--mu);padding:3rem 1rem;font-size:.92rem}
 
 <section id="apropos"><div class="ab">
 <div class="st">
-<div><b>M2</b><span>Master, Polytech Orléans</span></div>
+<div><b>MARS</b><span>Master, Polytech Orléans</span></div>
 <div><b id="nb">0</b><span>projets présentés, avec photos et vidéos</span></div>
 <div><b>4</b><span>langues : français, anglais, kabyle, arabe</span></div>
 <div><b>4-6</b><span>mois de stage recherché, dès fin février 2027</span></div>
 </div>
 <div>
 <h2>Qui suis-je <em style="color:var(--tx)">en quelques mots</em></h2>
-<p>Étudiante en Master <b>Automatique, Robotique et Signal</b> à Polytech Orléans, je suis spécialisée en <b>automatique, robotique et systèmes embarqués</b>, des domaines dans lesquels j’ai mené des projets variés.</p>
+<p>Étudiante en Master <b>Automatique, Robotique et Signal (MARS)</b> à Polytech Orléans, je suis spécialisée en <b>automatique, robotique et systèmes embarqués</b>, des domaines dans lesquels j’ai mené des projets variés.</p>
 <p>Mon parcours m’a menée d’une <b>Licence en informatique</b> à un <b>Master Réseaux, Mobilité et Systèmes Embarqués</b> en Algérie, puis au Master à Orléans. J’ai aussi effectué un <b>stage de 6 mois en administration réseaux</b> et programmé des robots industriels lors d’un projet à l’IUT de Bourges.</p>
 <a class="btn" href="#projets" style="margin-top:.6rem">Voir mes projets</a>
 </div></div></section>
@@ -162,7 +161,6 @@ const P=[
 ["ralenti",C,"Régulation du régime de ralenti d’un moteur","Projet M2 · en cours","Modélisation d’un moteur thermique et correcteurs pour stabiliser le ralenti.",["MATLAB","Simulink","PID","Placement de pôles"],["Modèle physique : papillon, collecteur d’admission, couple, régime","Correcteurs PID par placement de pôles"]],
 ["moto",C,"Moto auto-équilibrée","Projet","Moto stabilisée par une roue d’inertie, modélisée sous Simscape et pilotée par Arduino.",["Pendule inversé","Simulink","Simscape Multibody","Arduino Nano 33 BLE"],["Modélisation en pendule inversé, correcteur PD à retour d’état","Implémentation sur Arduino avec IMU et encodeur, essais en mode externe Simulink"]],
 ["staubli",R,"Programmation d’un bras robotique Stäubli TX60L","Mars 2026","Automatisation du transfert d’objets sur un robot 6 axes.",["Stäubli","VAL 3","Pupitre TEACH","Pick & place"],["Programmation en VAL 3 du transfert d’objets","Optimisation des trajectoires et configuration des points via le pupitre TEACH"]],
-["pickplace",R,"Pick and place sur robots industriels","Sept. – nov. 2026 · IUT de Bourges","Prise et dépose de pièces avec des robots FANUC, ABB et Universal Robots (UR3, UR5), commandés avec Siemens.",["FANUC","ABB","UR3 / UR5","Siemens","Pupitre TEACH","Pick & place"],["Relevé des points sur chaque robot","Programmation du cycle de prise et de dépose de pièces sur FANUC, ABB, UR3 et UR5","Commande des robots avec Siemens"]],
 ["traceur",R,"Robot traceur autonome","Janvier 2026","Robot mobile autonome qui écrit des caractères.",["Arduino","STM32","L298N","Servomoteur"],["Robot mobile écrivant des caractères (Arduino, STM32, shield L298N, servomoteur FT90M)","Algorithme convertissant du texte en trajectoires mécaniques"]],
 ["dechets",E,"Système intelligent de gestion des déchets","Mai – septembre 2024","Système embarqué temps réel qui surveille le taux de remplissage et le taux de gaz d’une poubelle.",["C++","RTOS","ESP32","MQTT","Docker","Flutter"],["Surveillance du taux de remplissage (ESP32, capteur HC-SR04) et du taux de gaz (capteur MQ-6) d’une poubelle","Développement embarqué temps réel avec RTOS en C++ sous PlatformIO et Linux","Alertes via module SIM7600E et MQTT","Application mobile Flutter, déploiement cloud avec Docker sur Linode"]],
 ["malwares",W,"Détection de malwares par Machine Learning","Janvier 2024","Classification de logiciels malveillants par apprentissage automatique.",["Python","Machine Learning","Classification"],["Prétraitement, entraînement, évaluation et optimisation de modèles de classification"]],
@@ -174,23 +172,16 @@ ralenti:"Maintenir un régime de ralenti stable (point de fonctionnement 750 tr/
 moto:"Maintenir une moto en équilibre sans pilote, un système naturellement instable assimilable à un pendule inversé, grâce à une roue d’inertie.",
 staubli:"Programmer un robot 6 axes Stäubli TX60L pour transférer automatiquement des objets d’une zone à une autre.",
 traceur:"Concevoir un robot mobile autonome capable d’écrire des caractères.",
-pickplace:"Programmer plusieurs robots industriels et cobots pour prendre des pièces et les déposer automatiquement à un autre emplacement.",
 dechets:"Surveiller à distance le taux de remplissage et le taux de gaz d’une poubelle, et envoyer des alertes.",
 malwares:"Détecter des logiciels malveillants grâce à des modèles de classification de Machine Learning.",
 covid:"Permettre la prise de rendez-vous de vaccination Covid-19 via une application web."};
 const RES={/* exemple : moto:"Après une inclinaison initiale, la moto revient à l’équilibre en moins d’une seconde." */};
 /* Légendes des photos, dans l'ordre : <id>.jpg, <id>-2.jpg, <id>-3.jpg, <id>-4.jpg */
-const CAP={pickplace:["Cobot Universal Robots UR3 équipé d’une pince Robotiq"],moto:["La moto auto-équilibrée et sa roue d’inertie","Boucle fermée : l’angle θ et sa dérivée reviennent à 0","Modèle Simscape : retour à l’équilibre après une perturbation"],traceur:["Le robot traceur autonome"],dechets:["Le système monté sur une poubelle","Application mobile : écran de connexion","Interface administrateur et création de compte","E-mail de création du compte","Carte de localisation du secteur"],staubli:["Le robot Stäubli TX60L pendant le cycle"],ralenti:["Régulation du régime de ralenti"]};
-/* Vidéos (en bas de la fiche). Seuls les projets listés ici ont une vidéo. [fichier dans assets/video/, légende] */
-const VID={dechets:[["dechets.mp4","Démonstration de l’application Trash Tracker"]],traceur:[["robot_traceur.mp4","Le robot traceur en fonctionnement"]],pickplace:[["fanuc.mp4","Programmation du FANUC avec le pupitre TEACH"],["fanuc2.mp4","Cycle pick and place du FANUC ER-4iA"]]};
-/* Photo de couverture quand le fichier n'est pas <id>.jpg */
-const IMG={pickplace:"ur3.jpeg"};
+const CAP={moto:["La moto auto-équilibrée et sa roue d’inertie","Boucle fermée : l’angle θ et sa dérivée reviennent à 0","Modèle Simscape : retour à l’équilibre après une perturbation"],traceur:["Le robot traceur autonome"],dechets:["Le système monté sur une poubelle","Application mobile : écran de connexion","Interface administrateur et création de compte","E-mail de création du compte","Carte de localisation du secteur"],staubli:["Le robot Stäubli TX60L pendant le cycle","Trajectoire de transfert : approche, prise, dépose","Schéma bloc de la cellule robotisée"],ralenti:["Régulation du régime de ralenti"]};
 const UX="https://souadelkhataby.github.io/assets/img/";
 /* Photos provisoires des projets faits en commun avec Souad (utilisées seulement si ta propre photo assets/img/<id>.jpg n'existe pas). Remplace-les par tes photos. */
-const EXT={malwares:["assets/img/malwares.svg"],moto:["proj-moto-photo.jpg"],staubli:["proj-staubli-photo.jpg"],ralenti:["proj-ralenti-illu.svg"]};
-/* Nombre maximum de photos affichées dans la fiche d'un projet (6 par défaut) */
-const MX={staubli:1};
-function fx(im,id,k,card){const u=EXT[id]&&EXT[id][k],loc=u&&u.startsWith("assets/");if(u&&!im.dataset.f&&(card||!loc)){im.dataset.f=1;im.src=loc?u:UX+u}else{if(im.classList.contains("fg"))im.previousElementSibling.remove();(im.closest("figure")||im).remove()}}
+const EXT={malwares:["assets/img/malwares.svg"],moto:["proj-moto-photo.jpg"],staubli:["proj-staubli-photo.jpg","proj-staubli-trajectoire.jpg","proj-staubli-cellule.jpg"],ralenti:["proj-ralenti-illu.svg"]};
+function fx(im,id,k,card){const u=EXT[id]&&EXT[id][k],loc=u&&u.startsWith("assets/");if(u&&!im.dataset.f&&(card||!loc)){im.dataset.f=1;im.src=loc?u:UX+u}else(im.closest("figure")||im).remove()}
 function fb(im,id){fx(im,id,0,1)}
 const $=id=>document.getElementById(id),td='<span class="todo">',esc=s=>s.replace(/\[[^\]]*à compléter[^\]]*\]/g,m=>td+m+'</span>');
 $("nb").textContent=P.length;
@@ -203,12 +194,11 @@ $("tl").innerHTML=TL[k].map(i=>`<div class="it"><div class="l"><h4>${esc(i[0])}<
 Object.keys(TL).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.onclick=()=>tab(k);$("tabs").append(b)});tab("Formation");
 /* Projets */
 function show(c){document.querySelectorAll("#fl button").forEach(b=>b.classList.toggle("on",b.textContent===c));
-$("gr").innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>c==="Tous"||p[1]===c).map(([p,i])=>`<button class="pc" onclick="op(${i})"><div class="th"><img class="bg" alt=""><img class="fg" src="assets/img/${IMG[p[0]]||p[0]+'.jpg'}" alt="" onload="this.previousElementSibling.src=this.src" onerror="fb(this,'${p[0]}')"></div><div class="pb"><span class="tg">${p[1]}</span><h3>${p[2]}</h3><small>${p[3]}</small><p>${p[4]}</p></div></button>`).join("")}
+$("gr").innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>c==="Tous"||p[1]===c).map(([p,i])=>`<button class="pc" onclick="op(${i})"><div class="th"><img src="assets/img/${p[0]}.jpg" alt="" onerror="fb(this,'${p[0]}')"></div><div class="pb"><span class="tg">${p[1]}</span><h3>${p[2]}</h3><small>${p[3]}</small><p>${p[4]}</p></div></button>`).join("")}
 ["Tous",...new Set(P.map(p=>p[1]))].forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>show(c);$("fl").append(b)});show("Tous");
 function op(i){const p=P[i],id=p[0],cp=CAP[id]||[],sec=(t,b)=>b?`<h5>${t}</h5><p>${b}</p>`:"";
-const figs=["","-2","-3","-4","-5","-6"].slice(0,MX[id]||6).map((x,k)=>`<figure><img src="assets/img/${x===""&&IMG[id]?IMG[id]:id+x+".jpg"}" alt="" onerror="fx(this,'${id}',${k})">${cp[k]?`<figcaption>${cp[k]}</figcaption>`:""}</figure>`).join("");
-const vids=(VID[id]||[]).map(v=>`<figure><video controls preload="metadata" playsinline src="assets/video/${v[0]}" onerror="this.closest('figure').remove()"></video><figcaption>${v[1]}</figcaption></figure>`).join("");
-$("dc").innerHTML=`<span class="tg">${p[1]}</span><h3>${p[2]}</h3><p>${p[4]}</p>${sec("Objectif",OBJ[id])}<h5>Ce que j’ai réalisé</h5><ul>${p[6].map(r=>`<li>${esc(r)}</li>`).join("")}</ul>${sec("Résultat",RES[id])}<h5>Outils</h5><div class="ch">${p[5].map(k=>`<span>${k}</span>`).join("")}</div><div id="pres"></div>${figs}${vids}`;
+const figs=["","-2","-3","-4","-5","-6"].map((x,k)=>`<figure><img src="assets/img/${id}${x}.jpg" alt="" onerror="fx(this,'${id}',${k})">${cp[k]?`<figcaption>${cp[k]}</figcaption>`:""}</figure>`).join("");
+$("dc").innerHTML=`<span class="tg">${p[1]}</span><h3>${p[2]}</h3><p>${p[4]}</p>${sec("Objectif",OBJ[id])}<h5>Ce que j’ai réalisé</h5><ul>${p[6].map(r=>`<li>${esc(r)}</li>`).join("")}</ul>${sec("Résultat",RES[id])}<h5>Outils</h5><div class="ch">${p[5].map(k=>`<span>${k}</span>`).join("")}</div><div id="pres"></div><video controls preload="none" src="assets/video/${id}.mp4" onerror="this.remove()"></video>${figs}`;
 fetch(`assets/pdf/${id}.pdf`,{method:"HEAD"}).then(r=>{if(r.ok)$("pres").innerHTML=`<h5>Présentation du projet</h5><a class="btn" style="margin:.2rem 0 1rem;padding:.7rem 1.4rem;font-size:1rem" href="assets/pdf/${id}.pdf" target="_blank" rel="noopener">Ouvrir la présentation (PDF)</a><iframe src="assets/pdf/${id}.pdf" title="Présentation" style="width:100%;height:60vh;border:1px solid var(--line);border-radius:14px"></iframe>`}).catch(()=>{});
 $("dg").showModal()}
 $("dg").addEventListener("click",e=>{if(e.target===$("dg"))$("dg").close()});
